@@ -1,0 +1,188 @@
+:root {
+    --parchment: #f2e2b9;
+    --parchment-dark: #d9c088;
+    --ink: #3b2f24;
+    --accent: #7a3b1e;
+    --accent-light: #a8622f;
+    --border: #8a6a3f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Georgia", "Palatino Linotype", serif;
+    background: #1c1712;
+    color: var(--ink);
+}
+
+.app-header {
+    text-align: center;
+    padding: 24px 16px 8px;
+    color: var(--parchment);
+}
+
+.app-header h1 {
+    margin: 0 0 4px;
+    font-size: 2rem;
+}
+
+.subtitle {
+    color: #cbb894;
+    margin: 0 auto;
+    max-width: 640px;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    background: var(--parchment);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    padding: 18px;
+}
+
+.controls-panel label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 4px;
+}
+
+.controls-panel .hint {
+    font-weight: normal;
+    font-size: 0.8rem;
+    color: #5a4a35;
+    margin: 4px 0 0;
+}
+
+.controls-panel textarea,
+.controls-panel select,
+.controls-panel input[type="text"],
+.controls-panel input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fffaf0;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.checkbox-label {
+    font-weight: normal !important;
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+#generate-btn,
+#download-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#generate-btn:hover,
+#download-btn:hover:not(:disabled) {
+    background: var(--accent-light);
+}
+
+#generate-btn:disabled,
+#download-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+.status.error {
+    color: #8b1e1e;
+    font-weight: bold;
+}
+
+.status.loading {
+    color: #5a4a35;
+}
+
+.status.success {
+    color: #1e6b1e;
+    font-weight: bold;
+}
+
+.map-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.map-toolbar #download-btn {
+    width: auto;
+    margin-top: 0;
+}
+
+#map-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 700;
+    background: #a8c6d8;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#map-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#map-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3a5a6b;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+.app-footer {
+    text-align: center;
+    color: #8a7a5f;
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+.app-footer a {
+    color: var(--accent-light);
+}
