@@ -60,9 +60,9 @@ try {
         MapPromptBuilder::userPrompt($description),
         $model
     );
-    $map = MapDataValidator::parse($rawJson);
+    $spec = MapSpecValidator::parse($rawJson);
 
-    echo json_encode(['map' => $map], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['spec' => $spec], JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
     http_response_code(502);
     echo json_encode(['error' => 'Не удалось сгенерировать карту: ' . $e->getMessage()]);
