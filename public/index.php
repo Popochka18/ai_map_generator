@@ -58,20 +58,20 @@ $providers = [
 
     <section class="panel map-panel">
         <div class="map-toolbar">
-            <button type="button" id="download-btn" disabled>Скачать PNG</button>
+            <span class="hint">Карту рисует настоящий движок Azgaar. Экспорт (PNG/SVG) — в меню карты (Export).</span>
+            <a href="fmg/index.html" target="_blank" rel="noopener" id="fullscreen-link" class="toolbar-link" hidden>Открыть в полном окне ↗</a>
         </div>
         <div id="map-container">
-            <canvas id="map-canvas" width="1000" height="700"></canvas>
-            <p id="map-placeholder">Здесь появится сгенерированная карта.</p>
+            <iframe id="map-frame" title="Fantasy Map Generator" hidden></iframe>
+            <p id="map-placeholder">Здесь появится сгенерированная карта на движке Azgaar.</p>
         </div>
     </section>
 </main>
 
 <footer class="app-footer">
-    <p>Вдохновлено <a href="https://github.com/Azgaar/Fantasy-Map-Generator" target="_blank" rel="noopener">Azgaar's Fantasy Map Generator</a>.</p>
+    <p>Карта генерируется движком <a href="https://github.com/Azgaar/Fantasy-Map-Generator" target="_blank" rel="noopener">Azgaar's Fantasy Map Generator</a> (MIT, © Azgaar), встроенным в <code>public/fmg/</code>.</p>
 </footer>
 
-<script src="assets/js/mapRenderer.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
